@@ -1,0 +1,81 @@
+services:
+
+  db:
+    image: postgres:16-alpine
+    container_name: lifeos-db
+    restart: unless-stopped
+
+    env_file:
+      - ./database/.env
+
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+    networks:
+      - lifeos-network
+
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U lifeos_admin -d lifeos_db"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  backend:
+    build:
+      context: ./backend
+
+    image: lifeos-backend:1.0
+    container_name: lifeos-backend
+    restart: unless-stopped
+
+    env_file:
+      - ./database/.env
+      - ./backend/.auth.env
+
+    environment:
+      DB_HOST: db
+      DB_PORT: "5432"
+
+    depends_on:
+      db:
+        condition: service_healthy
+
+    networks:
+      - lifeos-network
+
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - "import urllib.request; urllib.request.urlopen('http://localhost:8000/health', timeout=5)"
+      interval: 15s
+      timeout: 10s
+      retries: 5
+
+  web:
+    build:
+      context: ./frontend
+
+    image: lifeos-frontend:1.0
+    container_name: lifeos-web
+    restart: unless-stopped
+
+    ports:
+      - "80:80"
+
+    depends_on:
+      backend:
+        condition: service_healthy
+
+    networks:
+      - lifeos-network
+
+networks:
+  lifeos-network:
+    driver: bridge
+
+volumes:
+  pgdata:
+    external: true
+    name: database_lifeos_pgdata

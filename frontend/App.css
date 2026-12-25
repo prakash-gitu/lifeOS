@@ -1,0 +1,182 @@
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #0b1120;
+  color: #f1f5f9;
+  font-family: Arial, sans-serif;
+}
+
+.dashboard {
+  max-width: 1100px;
+  margin: auto;
+  padding: 32px;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: #818cf8;
+  border-bottom: 1px solid #334155;
+}
+
+.version {
+  margin-left: auto;
+  color: #94a3b8;
+  font-size: 13px;
+}
+
+.welcome {
+  margin: 32px 0;
+}
+
+.welcome h1 {
+  font-size: 36px;
+  margin: 10px 0;
+}
+
+.welcome p,
+.card p,
+.habit-panel p {
+  color: #94a3b8;
+}
+
+.date {
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+}
+
+.card,
+.habit-panel {
+  background: #1e293b;
+  border: 1px solid #334155;
+  border-radius: 16px;
+  padding: 24px;
+}
+
+.card svg {
+  color: #818cf8;
+}
+
+.card h2 {
+  font-size: 30px;
+  margin: 10px 0;
+}
+
+.habit-panel {
+  margin-top: 24px;
+}
+
+.progress-track {
+  background: #334155;
+  height: 8px;
+  border-radius: 10px;
+  overflow: hidden;
+  margin: 20px 0;
+}
+
+.progress-fill {
+  height: 100%;
+  background: #818cf8;
+  transition: width 0.3s;
+}
+
+.habit-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 0;
+  border-bottom: 1px solid #334155;
+}
+
+.habit-row label {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  cursor: pointer;
+}
+
+input[type="checkbox"] {
+  width: 20px;
+  height: 20px;
+  accent-color: #818cf8;
+}
+
+.done {
+  text-decoration: line-through;
+  color: #64748b;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  border-radius: 8px;
+  padding: 12px 16px;
+  background: #6366f1;
+  color: white;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.delete {
+  background: transparent;
+  color: #94a3b8;
+}
+
+.delete:hover {
+  color: #f87171;
+}
+
+.add-form {
+  display: flex;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.add-form input {
+  flex: 1;
+  min-width: 0;
+  background: #0f172a;
+  border: 1px solid #475569;
+  border-radius: 8px;
+  padding: 12px;
+  color: white;
+}
+
+footer {
+  text-align: center;
+  color: #64748b;
+  margin-top: 32px;
+  font-size: 13px;
+}
+
+@media (max-width: 700px) {
+  .dashboard {
+    padding: 16px;
+  }
+
+  .stats {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .welcome h1 {
+    font-size: 28px;
+  }
+
+  .card {
+    padding: 16px;
+  }
+}
+
