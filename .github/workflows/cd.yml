@@ -1,0 +1,41 @@
+name: LifeOS CD Pipeline
+
+on:
+  workflow_dispatch:
+
+permissions:
+  id-token: write
+  contents: read
+
+jobs:
+  deployment-test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Configure AWS credentials
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: arn:aws:iam::384232296957:role/LifeOS-GitHub-Deploy-Role
+          aws-region: ap-south-1
+
+      - name: Verify AWS identity
+        run: aws sts get-caller-identity
+
+      - name: Test EC2 connectivity using SSM
+        run: |
+          COMMAND_ID=$(aws ssm send-command \
+            --instance-ids "i-0fb0fc835e76ff056" \
+            --document-name "AWS-RunShellScript" \
+            --parameters '{"commands":["hostname","whoami","docker ps","curl -fsS http://localhost/api/health"]}' \
+            --query "Command.CommandId" \
+            --output text)
+
+          echo "Command ID: $COMMAND_ID"
+
+          aws ssm wait command-executed \
+            --command-id "$COMMAND_ID" \
+            --instance-id "i-0fb0fc835e76ff056"
+
+          aws ssm get-command-invocation \
+            --command-id "$COMMAND_ID" \
+            --instance-id "i-0fb0fc835e76ff056"
